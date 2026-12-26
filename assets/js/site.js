@@ -35,9 +35,11 @@ const area={x:0,y:0,w:1,h:1}, still=$('.cover-poster')
 function focusArea(){
   const s=scene.getBoundingClientRect(), room=$('.cover-text').getBoundingClientRect().top-s.top, edge=parseFloat(getComputedStyle($('.cover-in')).paddingLeft)
   const t=Math.min(1,Math.max(0,(s.width/s.height-1.05)/.45)), k=t*t*(3-2*t), mix=(a,b)=>a+(b-a)*k
+  // from here on the header is solid and holds the menu, so the word stays under it
+  const menu=innerWidth>=1232?top.offsetHeight+10:0
   const wide=innerWidth>=1024, full=wide?s.width-2*edge:s.width*.91
   // in a low window the word and its still shrink together towards the headline, so the word is never cut off
-  const most=full*mix(1,.79)/556, u=Math.min(most,wide?(room-22)/300:(room+95)/575), w=556*u, h=130*u, left=wide?edge:(s.width-556*most*mix(1,1.27))/2
+  const most=full*mix(1,.79)/556, u=Math.min(most,wide?(room-22)/300:(room+95)/575,menu?(room-menu-14)/(mix(335,204)+72):9), w=556*u, h=130*u, left=wide?edge:(s.width-556*most*mix(1,1.27))/2
   const cy=room-mix(24*u,14)-mix(311,204)*u, x=s.width/2+(left-s.width/2)*u/most
   still?.style.setProperty('scale',u/most)
   top.classList.toggle('crowded',cy-mix(264,160)*u<56)

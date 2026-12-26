@@ -297,3 +297,25 @@ dialog::backdrop{background:#3F0413b8;overflow:hidden;overscroll-behavior:contai
   .films-head p{margin-top:.55em}
   .films-more{margin-bottom:.85rem}
 }
+
+/* ---------- Menu of the pages: in the header where there is room, in the contents sheet everywhere ---------- */
+.top-nav,.top-menu{display:none}
+.top-nav ul{display:flex;gap:clamp(1.1rem,1.7vw,2.1rem)}
+.top-nav a{display:flex;align-items:center;min-height:2.75rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.top-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.top-nav [aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em}
+@media (min-width:64rem) and (max-width:76.99rem){.top-menu{display:inline-flex}}
+@media (min-width:77rem){
+  .top-nav{display:block}
+  .top-links{gap:clamp(1.1rem,1.7vw,2.1rem)}
+  .top-link{white-space:nowrap}
+  .top-read{display:none}
+  /* the prints on the wall pass behind the header, so the menu stays readable */
+  .top.on-cover{background:var(--bg)}
+  .top.on-cover.crowded .top-mark{visibility:visible}
+}
+@media (min-width:92rem){.top-read{display:inline-flex}}
+.toc .toc-two{display:flex;align-items:center;padding-right:var(--edge)}
+.toc .toc-two>[data-spy]{flex:1;padding-right:.75rem}
+.toc .toc-page{min-height:2.75rem;padding:0;font:600 .9375rem var(--font);letter-spacing:0;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em}
+@media (max-width:27.99rem){.toc .toc-two>[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}.toc .toc-two>[aria-current]::after{content:none}}
