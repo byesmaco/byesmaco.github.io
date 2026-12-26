@@ -66,7 +66,7 @@ const waiting=new Set, wake=n=>{
   if(!waiting.delete(n))return
   lazy.unobserve(n);import(`./ch-${n.id}.js`).then(m=>m.default?.(n)).catch(err=>console.warn(err))
 }
-const lazy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)wake(e.target)},{rootMargin:'600px 0px'})
+const lazy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)wake(e.target)},{rootMargin:'1600px 0px'})
 data.services.forEach(s=>{const n=document.getElementById(s.id);if(n){waiting.add(n);lazy.observe(n)}})
 
 /* Where are we: thumb index, contents, and the ground that the fixed bars take on. */
@@ -96,7 +96,7 @@ let shown=null
 function showFilm(id){
   if(shown===id&&player.open)return
   const w=data.works.find(w=>w.id===id);shown=id
-  $('h1',player).textContent=w.title;$('.player-kind',player).textContent=w.kind;$('.player-desc',player).textContent=w.text
+  $('h2',player).textContent=w.title;$('.player-kind',player).textContent=w.kind;$('.player-desc',player).textContent=w.text
   film.width=w.w;film.height=w.h;player.style.setProperty('--ar',w.w/w.h);film.poster=`assets/img/${w.poster}-540.webp`;film.setAttribute('aria-label',w.title)
   film.src=`assets/video/${id}.mp4`
   for(const b of $$('[data-play]',player))b.dataset.play===id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')
@@ -134,9 +134,21 @@ new ResizeObserver(()=>{if(landing)put();else{grew=true;settle()}}).observe($('m
 addEventListener('scroll',settle,{passive:true})
 for(const n of ['wheel','touchstart','pointerdown','keydown'])addEventListener(n,free,{passive:true,capture:true})
 function go(hash){const t=document.getElementById(hash.slice(1));if(!t)return;t.scrollIntoView();t.focus({preventScroll:true});hold(t)}
+/* Coming back to an address with a chapter in it. Without its page cache Safari returns to the chapter start, not to the place that was left. */
+const LEFT='byesma-yer'
+addEventListener('pagehide',()=>{try{sessionStorage.setItem(LEFT,JSON.stringify([location.href,scrollY]))}catch{}})
+function comeBack(){
+  let was;try{was=JSON.parse(sessionStorage.getItem(LEFT))}catch{}
+  if(was?.[0]!==location.href)return free()
+  landing=true;held={scrollIntoView(){if(Math.abs(scrollY-was[1])>1)scrollTo({top:was[1],behavior:'instant'})}}
+  const stay=()=>landing?put():removeEventListener('scroll',stay)
+  addEventListener('scroll',stay,{passive:true});put();over=setTimeout(free,2500)
+}
 function land(){
   const t=location.hash&&(filmId()?$('#isler'):document.getElementById(location.hash.slice(1)))
-  if(!t||performance.getEntriesByType('navigation')[0]?.type!=='navigate')return free()
+  const type=performance.getEntriesByType('navigation')[0]?.type
+  if(t&&type==='back_forward'&&!filmId())return comeBack()
+  if(!t||type!=='navigate')return free()
   landing=true;hold(t);put()
   // what stands above gets its script now, so nothing grows there later while the visitor scrolls back up
   for(const n of [...waiting])if(n.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)wake(n)

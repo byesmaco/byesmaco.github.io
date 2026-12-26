@@ -19,6 +19,10 @@ export default function init(root){
   })
   scene.addEventListener('pointerleave',()=>aim(0,0))
 
+  /* The table top lies in the same 3D space as the pieces and would swallow many of their clicks. */
+  for(const n of [lean.parentElement,lean])n.style.pointerEvents='none'
+  $$('[data-piece]').forEach(b=>{b.style.pointerEvents='auto'})
+
   /* pick up */
   const look=$('.look'), stage=$('.look-s'), title=$('#gr-look-t')
   const keys=[...new Set($$('[data-piece]').map(b=>b.dataset.piece))];let at=0

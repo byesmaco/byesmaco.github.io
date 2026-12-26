@@ -36,6 +36,8 @@ export default function init(el){
     first=false;cancelAnimationFrame(raf)
     draw(wide&&!full?Math.min(width,r):target(mode))}).observe(q('.we-room'))
 
+  // Newer Safari would take the little site as the anchor of the page and move the whole page when it scrolls.
+  view.style.overflowAnchor='none'
   // The page keeps its own scroll until someone steps into the little site.
   const live=on=>win.classList.toggle('is-live',on)
   win.addEventListener('click',()=>live(true));win.addEventListener('focusin',()=>live(true))

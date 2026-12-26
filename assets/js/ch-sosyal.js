@@ -6,6 +6,8 @@ export default function init(root){
   const calm=matchMedia('(prefers-reduced-motion: reduce)')
   const screen=$('.screen'), profile=$('.profile'), post=$('.view.post'), reel=$('.view.reel'), story=$('.view.story'), video=$('video',reel)
   let openView=null, opener=null, visible=true
+  // newer Safari would take a post as the anchor of the page and move the whole page when it scrolls
+  screen.style.overflowAnchor='none'
 
   /* tabs */
   const tabs=$$('[role=tab]'), panels=$$('[role=tabpanel]')
@@ -35,12 +37,13 @@ export default function init(root){
   }
   const close=()=>{
     if(!openView)return
-    const had=openView.contains(document.activeElement);stop();openView.hidden=true;openView=null;profile.inert=false
+    const now=document.activeElement, had=openView.contains(now)||opener&&now.contains(screen);stop();openView.hidden=true;openView=null;profile.inert=false
     if(had)(opener&&opener.isConnected?opener:tabs.find(t=>t.tabIndex===0)).focus({preventScroll:true})
     opener=null
   }
   $$('[data-close]').forEach(b=>b.addEventListener('click',close))
-  screen.addEventListener('keydown',e=>{if(e.key==='Escape'&&openView){e.stopPropagation();close()}})
+  // Safari leaves the focus on the page when a button is clicked, so the key is heard there too
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openView&&(e.target.contains(screen)||screen.contains(e.target)))close()})
 
   /* posts */
   const liked=new Set(), saved=new Set(), like=$('.like'), save=$('.save');let current

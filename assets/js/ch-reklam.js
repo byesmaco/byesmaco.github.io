@@ -19,7 +19,9 @@ export default function init(el){
     // The brand name changes ends, so it leaves and returns instead of crossing the headline.
     bits.forEach((n,i)=>n.className==='ra-logo'&&Math.abs(from.bits[i].y-to.bits[i].y)>120?running.push(n.animate({opacity:[0,0,1]},o)):move(n,from.bits[i],to.bits[i]))
   }
-  const change=()=>{const from=last;stop();if(calm.matches||!from)return;morph(from)}
+  // The ad is set anew before it moves. Otherwise the browser reads its new layout as content jumping about on the page.
+  const ad=demo.querySelector('[data-ad]'),anew=()=>{ad.style.display='none';ad.offsetWidth;ad.style.display=''}
+  const change=()=>{const from=last;stop();if(calm.matches||!from)return;anew();morph(from)}
   // The state before a change has to be read before the radio flips: pointer and key events come first.
   const note=()=>last=measure()
   demo.addEventListener('pointerdown',note);demo.addEventListener('keydown',note)
