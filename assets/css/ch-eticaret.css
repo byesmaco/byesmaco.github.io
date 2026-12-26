@@ -1,0 +1,92 @@
+/* E-ticaret: a spread. The shop is the left page and runs off the paper, the list is the right page. */
+.ch-eticaret{overflow-x:clip}
+.ch-eticaret .ch-title{max-width:9ch}
+.ch-eticaret .et-demo{margin:clamp(2.2rem,5vw,3.5rem) calc(var(--edge)*-1) 2.5rem}
+.ch-eticaret .concept{padding:0 var(--edge) .8rem}
+
+/* The shop has colours of its own: pine and butter, picked from the lights in its photo. */
+.ch-eticaret .et-shop{--pine:#12382E;--mint:#DDEFE4;--dim:#A9CDBC;--butter:#FFDB70;--rule:#DDEFE470;background:var(--pine);color:var(--mint)}
+.ch-eticaret .et-bar{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding:1.2rem var(--edge)}
+.ch-eticaret .et-brand{font:500 1.5rem/1 var(--display);letter-spacing:-.035em}
+.ch-eticaret .et-nav{display:none;gap:1.8rem;font-size:var(--t-small);color:var(--dim)}
+.ch-eticaret .et-nav .is-on{color:var(--mint);font-weight:600}
+.ch-eticaret .et-cart{font-size:var(--t-small);font-weight:500;font-variant-numeric:tabular-nums}
+
+.ch-eticaret .et-photo{--x:46%;--bead:3.25rem;position:relative;aspect-ratio:4/5;max-width:45rem;overflow:hidden;user-select:none;-webkit-user-select:none}
+.ch-eticaret .et-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ch-eticaret .et-before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ch-eticaret .et-line{position:absolute;inset:0 auto 0 var(--x);width:.5rem;margin-left:-.25rem;background:#C4001F;pointer-events:none}
+/* The bead is lacquer: one light from the upper left, one shadow to the lower right. */
+.ch-eticaret .et-bead{position:absolute;top:66%;left:50%;width:var(--bead);height:var(--bead);translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 33% 26%,#ff9aa8 0 5%,#ee2c46 17%,#C4001F 48%,#8f0015 100%);box-shadow:.3rem .5rem .9rem #1a000880;transition:scale .25s var(--ease)}
+.ch-eticaret .et-range{position:absolute;inset:0 auto 0 calc(var(--bead)/-2);width:calc(100% + var(--bead));height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.ch-eticaret .et-range::-webkit-slider-thumb{-webkit-appearance:none;width:var(--bead);height:var(--bead)}
+.ch-eticaret .et-range::-moz-range-thumb{width:var(--bead);height:var(--bead);border:0}
+.ch-eticaret .et-photo:has(.et-range:focus-visible) .et-bead{outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover){.ch-eticaret .et-photo:hover .et-bead{scale:1.1}}
+.ch-eticaret .et-ends{display:flex;justify-content:space-between;max-width:45rem;padding:.75rem var(--edge) 0;font-size:var(--t-small);font-weight:600}
+
+.ch-eticaret .et-buy{padding:1.6rem var(--edge) 2.4rem}
+.ch-eticaret .et-name{font-size:clamp(2.2rem,1.7rem + 1.7vw,3.2rem);font-weight:600}
+.ch-eticaret .et-desc{margin-top:.8rem;max-width:38ch;color:var(--mint)}
+.ch-eticaret .et-set{display:flex;gap:1.1rem;margin-top:1.5rem}
+.ch-eticaret .et-set li{flex:1;min-width:0}
+.ch-eticaret .et-set img{width:100%;max-width:6.5rem;aspect-ratio:1;object-fit:cover;object-position:50% 78%;border-radius:.9rem}
+.ch-eticaret .et-set p{margin-top:.5rem;font-size:var(--t-small);font-weight:600;line-height:1.3}
+.ch-eticaret .et-set span{display:block;font-weight:400;color:var(--dim)}
+.ch-eticaret .et-order{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;margin-top:1.8rem;padding-top:1.5rem;border-top:1px solid #DDEFE433}
+.ch-eticaret .et-price{grid-column:1/-1;font:600 2.1rem/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ch-eticaret .et-opt{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;border:0;padding:0;min-width:0;gap:.5rem}
+.ch-eticaret .et-opt label{position:relative;cursor:pointer}
+.ch-eticaret .et-opt input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.ch-eticaret .et-opt span{display:grid;place-items:center;min-height:2.9rem;padding:.4rem 1rem;border:1.5px solid var(--rule);border-radius:.9rem;font-size:var(--t-small);font-weight:500;text-align:center;transition:border-color .2s}
+.ch-eticaret .et-opt :checked+span{border-color:var(--butter);color:var(--butter)}
+.ch-eticaret .et-opt :focus-visible+span{outline:2px solid var(--mint);outline-offset:3px}
+.ch-eticaret .et-qty{display:flex;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}
+.ch-eticaret .et-qty button{width:2.75rem;height:3.2rem;font-size:1.35rem;line-height:1}
+.ch-eticaret .et-qty output{min-width:1.6rem;text-align:center}
+.ch-eticaret .et-add{min-height:3.4rem;padding:.6rem 1.2rem;border-radius:.9rem;background:var(--butter);color:var(--pine);font:650 1.125rem/1.1 var(--display);white-space:nowrap;transition:background-color .2s}
+@media (hover:hover){.ch-eticaret .et-add:hover{background:#fff}}
+
+@media (min-width:38rem){
+  .ch-eticaret .et-nav{display:flex}
+  .ch-eticaret .et-buy{display:grid;grid-template-columns:1fr minmax(16.5rem,.9fr);gap:2.25rem;padding-top:1.9rem}
+  .ch-eticaret .et-order{margin:0;padding:0;border:0;align-content:start}
+  .ch-eticaret .et-opt{grid-template-columns:1fr}
+}
+/* Between phone and spread the photo would outgrow its pixels, so the page turns into a wide one. */
+@media (min-width:38rem) and (max-width:61.99rem){
+  .ch-eticaret .et-photo{aspect-ratio:1;max-width:48rem;margin-inline:auto}
+  .ch-eticaret .et-ends{max-width:none}
+}
+@media (min-width:62rem){
+  .ch-eticaret .ch-in{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,44fr);grid-template-rows:auto 1fr;column-gap:clamp(2.5rem,5.5vw,6.5rem);padding-left:0;padding-right:max(var(--edge),4.5rem)}
+  .ch-eticaret .et-demo{grid-area:1/1/3/2;margin:0}
+  .ch-eticaret .ch-head{grid-area:1/2}
+  .ch-eticaret .ch-title{font-size:min(9.3vw,11rem);line-height:.9;letter-spacing:-.035em}
+  .ch-eticaret .ch-lead{margin-top:1.8rem}
+  .ch-eticaret .et-items{grid-area:2/2;display:grid;grid-auto-rows:1fr;padding-top:clamp(3rem,4.5vw,4.5rem)}
+  .ch-eticaret .et-shop{border-radius:0 var(--round) var(--round) 0;overflow:hidden}
+  .ch-eticaret .et-photo,.ch-eticaret .et-ends{margin-left:auto}
+  .ch-eticaret .et-ends{padding-left:max(0px,var(--edge) - max(0px,100% - 45rem))}
+  .ch-eticaret .et-photo{aspect-ratio:1}
+  .ch-eticaret .et-photo img{object-position:50% 40%}
+  .ch-eticaret .item{padding-block:1.5rem}
+  .ch-eticaret .et-demo{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+  .ch-eticaret .concept{padding:.9rem var(--edge) 0}
+}
+@media (min-width:62rem) and (max-width:78rem){.ch-eticaret .et-nav{display:none}}
+@media (min-width:62rem) and (max-width:92rem){
+  .ch-eticaret .et-buy{grid-template-columns:1fr;gap:1.8rem}
+  .ch-eticaret .et-opt{grid-template-columns:auto 1fr}
+}
+@media (min-width:78.01rem) and (max-width:92rem){
+  .ch-eticaret .et-set li{display:flex;align-items:center;gap:.7rem}
+  .ch-eticaret .et-set img{width:3.6rem}
+  .ch-eticaret .et-set p{margin:0}
+}
+/* A phone on its side: the whole photo has to fit between the edges of the screen. */
+@media (min-width:38rem) and (max-width:61.99rem) and (max-height:34rem){
+  .ch-eticaret .et-photo{aspect-ratio:1.15}
+  .ch-eticaret .et-photo,.ch-eticaret .et-ends{max-width:calc((100svh - 5rem)*1.15);margin-inline:auto;padding-inline:0}
+  .ch-eticaret .et-photo img{object-position:50% 55%}
+}

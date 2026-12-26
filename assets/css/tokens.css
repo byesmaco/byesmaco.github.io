@@ -1,0 +1,22 @@
+/* By.esma.co design tokens */
+:root{
+  --pembe:#FFC2D1; --kiraz:#C4001F; --visne:#3F0413; --gok:#CFE4FF; --kar:#FFF7F8;
+  --display:"Gabarito","Trebuchet MS",system-ui,sans-serif;
+  --font:"Figtree",system-ui,"Segoe UI",Roboto,sans-serif;
+  --t-hero:clamp(2.7rem,1.4rem + 5.6vw,7.2rem);
+  --t-chapter:clamp(2.7rem,1.5rem + 5vw,6.6rem);
+  --t-title:clamp(1.7rem,1.25rem + 1.8vw,2.9rem);
+  --t-item:clamp(1.2rem,1.1rem + .45vw,1.5rem);
+  --t-lead:clamp(1.2rem,1.05rem + .65vw,1.6rem);
+  --t-body:1.0625rem; --t-small:.9375rem;
+  --edge:clamp(1.25rem,4.4vw,5rem);
+  --round:clamp(1.25rem,.9rem + 1.2vw,2.25rem);   /* radius of large pieces: photos, sheets */
+  --ease:cubic-bezier(.2,.75,.15,1);
+}
+/* Each ground sets its own ink. All text pairs are 4.5:1 or better; --mark is for the lettering and large graphics only. */
+[data-ground=pembe]{--bg:var(--pembe);--ink:var(--visne);--soft:#7A0A22;--line:#3F041333;--fill:var(--kiraz);--on-fill:var(--kar);--mark:var(--kiraz)}
+[data-ground=kiraz]{--bg:var(--kiraz);--ink:var(--kar);--soft:#FFDDE5;--line:#FFF7F84d;--fill:var(--kar);--on-fill:var(--kiraz);--mark:var(--pembe)}
+[data-ground=visne]{--bg:var(--visne);--ink:var(--kar);--soft:#FFC2D1;--line:#FFC2D140;--fill:var(--pembe);--on-fill:var(--visne);--mark:var(--pembe)}
+[data-ground=gok]{--bg:var(--gok);--ink:var(--visne);--soft:#6A1226;--line:#3F04132e;--fill:var(--kiraz);--on-fill:var(--kar);--mark:var(--kiraz)}
+[data-ground=kar]{--bg:var(--kar);--ink:var(--visne);--soft:#7A4350;--line:#3F041326;--fill:var(--kiraz);--on-fill:var(--kar);--mark:var(--kiraz)}
+[data-ground]{background:var(--bg);color:var(--ink)}

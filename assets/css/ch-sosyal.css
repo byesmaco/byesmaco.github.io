@@ -1,0 +1,228 @@
+/* Sosyal medya. The restaurant in the mock-up has its own colours: --k1 pine, --k2 butter, --k3 melon, --k4 candle. */
+.ch-sosyal .so{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.75rem,8vw,4.5rem) 0;--k1:#0F3D33;--k2:#FFDD86;--k3:#FF8B5E;--k4:#FFF0C4;--n:#151515;--g:#5E5E63}
+.ch-sosyal figure{margin:0}
+.ch-sosyal .concept{margin-top:1rem}
+.ch-sosyal .k1{fill:var(--k1)}.ch-sosyal .k2{fill:var(--k2)}.ch-sosyal .k3{fill:var(--k3)}.ch-sosyal .k4{fill:var(--k4)}
+
+/* phone: a cherry lacquer case, lit from the upper left */
+.ch-sosyal .phone-fig{width:min(100%,23rem);margin-inline:auto}
+.ch-sosyal .stick{container-type:inline-size}
+.ch-sosyal .phone{position:relative;aspect-ratio:9/19;border-radius:3.7rem;background:var(--kiraz);padding:1.05rem;isolation:isolate;
+  box-shadow:inset .16rem .16rem .16rem #ffb3bf,inset .45rem .5rem .6rem -.2rem #ff5a70b3,inset -.2rem -.22rem .3rem #5c000f,inset -.5rem -.6rem .9rem -.2rem #7d0014,1.6rem 2.2rem 3.2rem -1rem #3f04136b,.35rem .5rem .9rem -.2rem #3f041352}
+.ch-sosyal .phone::before{content:"";position:absolute;z-index:-1;inset:.42rem;border-radius:3.3rem;background:#120106;box-shadow:0 0 0 1px #5c000f}
+.ch-sosyal .phone::after{content:"";position:absolute;z-index:-2;right:-.2rem;top:25%;width:.6rem;height:11%;border-radius:.25rem;background:#8f0017;box-shadow:inset -.08rem .1rem .1rem #ff6b80}
+.ch-sosyal .screen{position:relative;height:100%;border-radius:2.7rem;overflow:hidden;background:#fff;color:var(--n);font-size:.875rem;line-height:1.35;display:flex;flex-direction:column;isolation:isolate}
+.ch-sosyal .screen p{max-width:none}
+.ch-sosyal .status{flex:none;display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.6rem .3rem 1.9rem;font-weight:600;font-size:.875rem;position:relative}
+.ch-sosyal .status::before{content:"";position:absolute;left:50%;top:.6rem;width:5.2rem;height:1.5rem;margin-left:-2.6rem;border-radius:1rem;background:#120106}
+.ch-sosyal .status svg{width:3.8rem;fill:currentColor}
+.ch-sosyal .status .o{fill:none;stroke:currentColor;stroke-opacity:.45}
+.ch-sosyal .home{position:absolute;z-index:9;left:50%;bottom:.42rem;width:7.4rem;height:.28rem;margin-left:-3.7rem;border-radius:1rem;background:var(--n);pointer-events:none}
+.ch-sosyal .screen:has(.reel:not([hidden]),.story:not([hidden])) .home{background:#fff}
+.ch-sosyal .screen:has(.reel:not([hidden]),.story:not([hidden])) .status{z-index:6;color:#fff}
+.ch-sosyal .view[hidden],.ch-sosyal .grid[hidden]{display:none}
+.ch-sosyal .screen button{border-radius:.35rem}
+.ch-sosyal .screen :focus-visible{outline:2px solid var(--n);outline-offset:2px}
+.ch-sosyal .i{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.ch-sosyal .i .f{fill:currentColor;stroke:none}
+.ch-sosyal .ava{display:block;border-radius:50%;overflow:hidden;width:2.1rem;aspect-ratio:1;flex:none}
+.ch-sosyal .ava svg{width:100%}
+
+/* profile */
+.ch-sosyal .profile{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.ch-sosyal .profile::-webkit-scrollbar{display:none}
+.ch-sosyal .p-bar{padding:.4rem 1rem .4rem;font-size:1.15rem;letter-spacing:-.01em}
+.ch-sosyal .p-head{display:flex;align-items:center;gap:1.2rem;padding:.1rem 1rem}
+.ch-sosyal .screen .ring{width:4.9rem;border-radius:50%;padding:.3rem;box-shadow:inset 0 0 0 .15rem var(--k3)}
+.ch-sosyal .ring svg{border-radius:50%}
+.ch-sosyal .p-stats{flex:1;display:flex;justify-content:space-between;padding-right:.3rem}
+.ch-sosyal .p-stats div{display:flex;flex-direction:column-reverse}
+.ch-sosyal .p-stats dd{margin:0;font-weight:650;font-size:1.05rem;line-height:1.2}
+.ch-sosyal .p-bio{padding:.6rem 1rem 0}
+.ch-sosyal .p-act{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.65rem 1rem 0}
+.ch-sosyal .p-act button{position:relative;min-height:2.2rem;padding:.35rem .5rem;font-weight:600;background:#EDEDF0;border-radius:.6rem;transition:background-color .2s,color .2s}
+.ch-sosyal .follow .on,.ch-sosyal .follow[aria-pressed=true] .off{display:none}
+.ch-sosyal .follow[aria-pressed=true] .on{display:inline}
+.ch-sosyal .p-act .follow[aria-pressed=false]{background:var(--k1);color:#fff}
+.ch-sosyal .p-hi{display:flex;justify-content:space-between;padding:.8rem 1rem .6rem}
+.ch-sosyal .p-hi button{display:grid;justify-items:center;gap:.25rem;font-size:.75rem}
+.ch-sosyal .hi{display:grid;place-items:center;width:3.4rem;aspect-ratio:1;border-radius:50%;overflow:hidden;font-family:var(--display)}
+.ch-sosyal li:has(.hi){display:block}
+.ch-sosyal .hi i{font-style:normal;font-size:1.55rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.ch-sosyal .hi svg{width:100%}
+.ch-sosyal .hi-ondort{background:var(--k3);color:var(--k1)}
+.ch-sosyal .tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #E6E6EA}
+.ch-sosyal .tabs button{display:grid;place-items:center;min-height:2.75rem;color:#7c7c83;border-radius:0;box-shadow:inset 0 -.12rem 0 transparent;transition:color .2s,box-shadow .2s}
+.ch-sosyal .tabs .i{width:1.4rem;height:1.4rem}
+.ch-sosyal .tabs [aria-selected=true]{color:var(--n);box-shadow:inset 0 -.12rem 0 var(--n)}
+.ch-sosyal .tabs button:focus-visible{outline-offset:-3px}
+.ch-sosyal .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.125rem}
+.ch-sosyal .tile{position:relative;display:block;aspect-ratio:3/4}
+.ch-sosyal .screen .tile{border-radius:0}
+.ch-sosyal .screen .tile:focus-visible{outline:.2rem solid var(--n);outline-offset:-.2rem;z-index:1}
+.ch-sosyal .screen .tile:focus-visible .shot{scale:.92}
+.ch-sosyal .reels{grid-template-columns:1fr 1fr}
+.ch-sosyal .reels .tile{aspect-ratio:3/4;color:#fff}
+.ch-sosyal .r-i{position:absolute;left:.4rem;top:.45rem;width:1.5rem;height:1.5rem}
+.ch-sosyal .r-t{position:absolute;inset:auto 0 0;padding:0 6cqw 6cqw;font:700 12.5cqw/.98 var(--display);letter-spacing:-.02em;text-align:left;text-wrap:balance}
+
+/* an image or a designed post; type is sized by the frame it sits in */
+.ch-sosyal .shot{position:relative;display:block;width:100%;height:100%;overflow:hidden;container-type:inline-size;background:var(--k1)}
+.ch-sosyal .shot img,.ch-sosyal .slide img,.ch-sosyal .hi img{width:100%;height:100%;object-fit:cover;object-position:var(--p);scale:var(--z);transform-origin:var(--o)}
+.ch-sosyal .reels .shot img{filter:brightness(.74)}
+.ch-sosyal .art{position:absolute;inset:0;display:flex;flex-direction:column;padding:8cqw;text-align:left;font-family:var(--display);overflow:hidden;background:var(--k1);color:var(--k1)}
+.ch-sosyal .art :is(i,em,b,u,small){position:relative;font-style:normal;text-decoration:none;display:block}
+.ch-sosyal .art :is(b,em){font:600 7cqw/1.1 var(--font)}
+.ch-sosyal .lit{position:absolute;inset:0;width:100%;height:100%}
+.ch-sosyal .a-menu{align-items:center;text-align:center;padding-top:40cqw}
+.ch-sosyal .a-menu>span{position:relative;margin-top:7cqw;width:100%}
+.ch-sosyal .a-menu i{font-size:13.4cqw;line-height:1;letter-spacing:-.03em;font-weight:700;padding:3.4cqw 0;white-space:nowrap}
+.ch-sosyal .a-14{align-items:center;text-align:center;justify-content:flex-end;padding-bottom:7.5cqw}
+.ch-sosyal .a-14 i{font-size:20cqw;line-height:.93;letter-spacing:-.035em;font-weight:750;margin-top:3.5cqw;text-wrap:balance}
+.ch-sosyal .a-tel{background:var(--k3);justify-content:space-between}
+.ch-sosyal .a-tel i{font-size:23.5cqw;line-height:.88;letter-spacing:-.045em;font-weight:800}
+
+/* post */
+.ch-sosyal :is(.post,.reel,.story){position:absolute;inset:0;z-index:3;background:#fff}
+.ch-sosyal .post{top:2.6rem;overflow-y:auto;scrollbar-width:none;padding-bottom:1.6rem}
+.ch-sosyal .screen .x{display:grid;place-items:center;width:2.75rem;height:2.75rem;flex:none}
+.ch-sosyal .v-bar{display:flex;align-items:center;padding:0 .35rem;font-size:1.05rem}
+.ch-sosyal .v-bar strong{flex:1;text-align:center;margin-right:2.75rem}
+.ch-sosyal .post-by{display:flex;align-items:center;gap:.6rem;padding:.3rem 1rem .6rem}
+.ch-sosyal .post-img{position:relative;aspect-ratio:3/4;overflow:hidden}
+.ch-sosyal .post-act{display:flex;align-items:center;gap:.55rem;padding:.2rem .55rem 0 .4rem}
+.ch-sosyal .post-act button{display:grid;place-items:center;width:2.75rem;height:2.75rem}
+.ch-sosyal .post-act .like{margin-right:-.4rem}.ch-sosyal .post-act .save{margin-left:auto}
+.ch-sosyal .like[aria-pressed=true]{color:#D3122E}.ch-sosyal .post-act [aria-pressed=true]>.i{fill:currentColor}
+.ch-sosyal .post-txt{padding:.1rem 1rem 0}
+.ch-sosyal .post-txt .likes{display:block;margin-bottom:.15rem}
+.ch-sosyal .date{display:block;color:var(--g);font-size:.8125rem;margin-top:.3rem}
+.ch-sosyal .pop{position:absolute;left:50%;top:50%;width:6rem;height:6rem;margin:-3rem;color:#fff;fill:currentColor;stroke:none;pointer-events:none}
+
+/* reel and story */
+.ch-sosyal :is(.reel,.story){z-index:5;background:#0A0A0A;color:#fff}
+.ch-sosyal .screen :is(.reel,.story) :focus-visible{outline-color:#fff}
+.ch-sosyal .reel video{width:100%;height:100%;object-fit:cover}
+.ch-sosyal .r-top .x{border-radius:50%;background:#0a0a0a80}
+.ch-sosyal .r-top{position:absolute;inset:2.7rem .7rem auto;display:flex;justify-content:space-between}
+.ch-sosyal .pp .pl,.ch-sosyal .pp.is-off .pa{display:none}.ch-sosyal .pp.is-off .pl{display:block}
+.ch-sosyal .r-txt{position:absolute;inset:auto .7rem 1.9rem;padding:.75rem .95rem .85rem;border-radius:1.1rem;background:#0a0a0ab8}
+.ch-sosyal .r-prog{position:absolute;inset:auto 1.4rem 1.25rem;height:.16rem;border-radius:1rem;overflow:hidden;background:#ffffff59}
+.ch-sosyal .r-prog i,.ch-sosyal .s-prog i{display:block;height:100%;background:currentColor;transform-origin:0 0;scale:0 1}
+.ch-sosyal .slides,.ch-sosyal .slide{position:absolute;inset:0;container-type:inline-size;overflow:hidden}
+.ch-sosyal .slide[hidden]{display:none}
+.ch-sosyal .slide img{filter:brightness(.72)}
+.ch-sosyal .s-prog{position:absolute;inset:2.75rem 1rem auto;display:flex;gap:.25rem;height:.16rem}
+.ch-sosyal .s-prog span{flex:1;border-radius:1rem;background:color-mix(in srgb,currentColor 38%,transparent);overflow:hidden}
+.ch-sosyal .s-prog .done i{scale:1 1}
+.ch-sosyal .s-top{position:absolute;z-index:2;inset:3.05rem .4rem auto 1rem;display:flex;align-items:center;gap:.55rem}
+.ch-sosyal .s-top strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ch-sosyal .s-top .ava{box-shadow:0 0 0 .1rem currentColor}
+.ch-sosyal .s-top .x+.x{margin-left:-.5rem}
+.ch-sosyal .screen .s-nav{position:absolute;z-index:1;inset:6.2rem 50% 0 0;border-radius:0 0 0 2.7rem}
+.ch-sosyal .screen .s-nav.next{inset:6.2rem 0 0 50%;border-radius:0 0 2.7rem 0}
+.ch-sosyal .screen .s-nav:focus-visible{outline-offset:-.4rem}
+.ch-sosyal .s-txt{position:absolute;inset:auto 8cqw 14cqw}
+.ch-sosyal .s-txt b{display:block;font:700 17.5cqw/.93 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.ch-sosyal .s-txt small{display:block;font-size:1rem;margin-top:.7rem}
+.ch-sosyal .slide .art{padding:36cqw 8cqw 15cqw}
+.ch-sosyal .slide .art :is(b,em){font-size:max(1rem,4.7cqw)}
+.ch-sosyal .slide .lit{top:27cqw;height:calc(100% - 27cqw)}
+.ch-sosyal .slide .a-menu{padding-top:86cqw}
+.ch-sosyal .slide .a-menu i{font-size:13.4cqw;padding:3cqw 0}
+.ch-sosyal .slide .a-14{padding-bottom:26cqw}
+.ch-sosyal .slide .a-14 i{font-size:24cqw;margin-top:7cqw}
+.ch-sosyal .a-iki{color:var(--k2)}
+.ch-sosyal .a-iki i{font-size:15.5cqw;line-height:.95;font-weight:750;letter-spacing:-.035em;margin-top:9cqw}
+.ch-sosyal .a-iki small{font:400 4.7cqw/1.3 var(--font);margin-top:1.5cqw;color:#fff}
+.ch-sosyal .a-iki em{color:#fff;margin-top:auto}
+.ch-sosyal .a-masa{background:var(--k2)}
+.ch-sosyal .a-masa i{font-size:21.5cqw;line-height:.9;letter-spacing:-.045em;font-weight:800}
+.ch-sosyal .a-masa b{margin-top:auto}
+.ch-sosyal .a-masa>span{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin:4cqw 0 6cqw}
+.ch-sosyal .a-masa u{border-radius:9cqw;background:var(--k1);color:var(--k2);padding:3.2cqw 0;text-align:center;font:600 5cqw/1.2 var(--font)}
+.ch-sosyal .a-masa .off{background:none;box-shadow:inset 0 0 0 .4cqw #0f3d3366;color:var(--k1);text-decoration:line-through}
+.ch-sosyal .story:has(.slide:not([hidden]) .a-masa),.ch-sosyal .screen:has(.story:not([hidden]) .slide:not([hidden]) .a-masa) .status{color:var(--k1)}
+.ch-sosyal .screen .story:has(.slide:not([hidden]) .a-masa) :focus-visible{outline-color:var(--k1)}
+.ch-sosyal .screen:has(.story:not([hidden]) .slide:not([hidden]) :is(.a-menu,.a-masa,.a-14)) .home{background:var(--k1)}
+
+.ch-sosyal .pp[hidden]{display:none}
+/* the drawn buttons stay small, the touch area does not */
+.ch-sosyal .p-act button::after{content:"";position:absolute;inset:-.3rem 0}
+/* narrow phone body */
+@container (max-width:20.5rem){
+  .ch-sosyal .status{padding-inline:1.2rem 1rem}
+  .ch-sosyal .status::before{width:4.4rem;margin-left:-2.2rem}
+  .ch-sosyal .status svg{width:3.3rem}
+  .ch-sosyal .p-head{gap:.9rem}
+  .ch-sosyal .screen .ring{width:4.2rem}
+  .ch-sosyal .p-stats{padding:0;font-size:.8125rem}
+  .ch-sosyal .hi{width:3rem}
+  .ch-sosyal .p-hi button{font-size:.6875rem}
+  .ch-sosyal .s-top{left:.75rem;right:0;gap:.4rem}.ch-sosyal .s-top .ava{width:1.65rem}.ch-sosyal .s-top strong{font-size:.75rem;letter-spacing:-.01em}
+}
+
+/* month planner: a snow sheet the phone stands on */
+.ch-sosyal .plan{container-type:inline-size;margin-inline:calc(var(--edge)*-1);padding:clamp(2rem,4vw,2.75rem) var(--edge)}
+.ch-sosyal .plan-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.75rem 2rem;margin-bottom:1rem}
+.ch-sosyal .month{font:700 clamp(3rem,1.5rem + 5cqw,4.5rem)/.8 var(--display);letter-spacing:-.035em}
+.ch-sosyal .legend{display:flex;gap:1.1rem;font-size:var(--t-small);color:var(--soft)}
+.ch-sosyal .legend li{display:flex;align-items:center;gap:.45rem}
+.ch-sosyal .legend li::before{content:"";width:.8rem;aspect-ratio:3/4;border-radius:.18rem;background:var(--visne)}
+.ch-sosyal .legend .k-story::before{width:.68rem;aspect-ratio:9/16;background:none;box-shadow:inset 0 0 0 .13rem var(--visne)}
+.ch-sosyal .legend .k-reel::before{width:.85rem;aspect-ratio:7/8;border-radius:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+.ch-sosyal table{width:100%;table-layout:fixed;border-collapse:collapse}
+.ch-sosyal th{font-weight:500;font-size:.875rem;text-align:left;padding:.45rem .3rem;color:var(--soft)}
+.ch-sosyal abbr{text-decoration:none}
+.ch-sosyal td{position:relative;height:6.6rem;padding:0;vertical-align:top;border-top:1px solid var(--line)}
+.ch-sosyal td .n{display:block;font-size:.9375rem;line-height:1.2;padding:.4rem 0 0 .3rem;font-variant-numeric:tabular-nums}
+.ch-sosyal td>.n{color:var(--soft)}
+.ch-sosyal td button{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:.875rem;border-radius:.6rem}
+.ch-sosyal td button .n{font-weight:700}
+.ch-sosyal td .shot{position:absolute;left:.3rem;top:1.8rem;width:min(2.3rem,78%);height:auto;aspect-ratio:3/4;border-radius:.3rem;transition:scale .25s var(--ease)}
+.ch-sosyal td :is(.k-story,.k-reel) .shot{width:min(1.75rem,62%);aspect-ratio:9/16}
+.ch-sosyal td .k-story .shot{box-shadow:0 0 0 .1rem var(--kar),0 0 0 .2rem var(--visne)}
+.ch-sosyal td .k-reel .shot::after{content:"";position:absolute;inset:0;margin:auto;width:36cqw;height:42cqw;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.ch-sosyal td :is(.r-t,.t){display:none}
+.ch-sosyal td .bd{position:absolute;z-index:1;inset:auto -1px .2rem 0;height:1.25rem;background:var(--pembe);font-size:.8125rem;font-weight:500;line-height:1.25rem;white-space:nowrap;pointer-events:none}
+.ch-sosyal td.b0 .bd{z-index:2;border-radius:1rem 0 0 1rem;padding-left:.6rem}
+.ch-sosyal td.b1 .bd{border-radius:0 1rem 1rem 0;right:0}
+.ch-sosyal .ring-day{position:absolute;z-index:3;left:-.1rem;top:-.3rem;max-width:none;overflow:visible;fill:none;stroke:var(--kiraz);stroke-width:.34rem;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ch-sosyal td:has([aria-pressed=true]){z-index:4}
+.ch-sosyal td button:focus-visible{outline-offset:-2px;z-index:3}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.ch-sosyal td button:hover .shot{scale:1.08}}
+.ch-sosyal .detail{margin-top:1.25rem;display:grid;gap:1rem}
+.ch-sosyal .d-day{display:block;font-size:var(--t-small);color:var(--soft)}
+.ch-sosyal .d-title{display:block;font:700 var(--t-title)/1.05 var(--display);letter-spacing:-.025em;margin-top:.15rem}
+.ch-sosyal .detail dl{display:grid;grid-template-columns:auto auto 1fr;gap:.6rem 1.6rem;font-size:1rem;line-height:1.35}
+.ch-sosyal .detail dt{font-size:var(--t-small);color:var(--soft)}.ch-sosyal .detail dd{margin:0}
+.ch-sosyal .detail .d-go{justify-self:start}
+@container (min-width:43rem){
+  .ch-sosyal td{height:7rem}
+  .ch-sosyal td .n{padding:.5rem 0 0 .55rem}
+  .ch-sosyal td .shot{left:auto;right:.75rem;top:.55rem;width:2.7rem}
+  .ch-sosyal td :is(.k-story,.k-reel) .shot{width:2.05rem}
+  .ch-sosyal td.band :is(.k-story,.k-reel) .shot{width:1.85rem}
+  .ch-sosyal td .t{display:block;position:absolute;inset:auto .4rem .55rem .55rem;font-size:.875rem;line-height:1.1;font-weight:500;text-wrap:balance}
+  .ch-sosyal td.band .t{bottom:1.7rem}
+  .ch-sosyal .detail{grid-template-columns:minmax(11rem,auto) 1fr auto;gap:1rem 2.5rem;align-items:end}
+}
+
+/* tablet: phone beside the list, planner full width under both */
+@media (min-width:46rem) and (max-width:63.99rem){
+  .ch-sosyal .so{grid-template-columns:20rem minmax(0,1fr);column-gap:2.5rem}
+  .ch-sosyal .ch-head,.ch-sosyal .plan{grid-column:1/-1}
+  .ch-sosyal .items{grid-column:2;grid-row:2}
+  .ch-sosyal .phone-fig{grid-column:1;grid-row:2}
+}
+/* desktop: the planner sheet runs edge to edge and passes under the phone; the list spreads below */
+@media (min-width:64rem){
+  .ch-sosyal .so{--w:clamp(18rem,(100svh - 7rem)*.474,24rem);--gap:clamp(1.75rem,3vw,3.5rem);--side:max(0rem,5rem - var(--edge));grid-template:auto auto auto/minmax(0,1fr) var(--w);column-gap:var(--gap);row-gap:clamp(2.5rem,4vw,4rem);padding-right:var(--side)}
+  .ch-sosyal .ch-head{grid-area:1/1}
+  .ch-sosyal .plan{grid-area:2/1;margin-inline:calc(var(--edge)*-1) calc(var(--gap)*-1 - var(--w) - var(--side) - var(--edge));padding-right:calc(var(--gap)*2 + var(--w) + var(--side) + var(--edge))}
+  .ch-sosyal .phone-fig{grid-area:1/2/3/3;width:100%;z-index:2}
+  .ch-sosyal .stick{position:sticky;top:4.75rem}
+  .ch-sosyal .plan .d-go{display:none}
+  .ch-sosyal .items{grid-area:3/1/4/3;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2.5rem,6vw,6rem)}
+  .ch-sosyal .item:nth-last-child(2){border-bottom:1px solid var(--line)}
+}

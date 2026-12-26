@@ -1,0 +1,171 @@
+/* Grafik tasarım. Atelier Nova has its own four colours, morphing between three glazes. */
+@property --nv-tint{syntax:"<color>";inherits:true;initial-value:#D5E3F8}
+@property --nv-ink{syntax:"<color>";inherits:true;initial-value:#1B35A3}
+@property --nv-mid{syntax:"<color>";inherits:true;initial-value:#8CAEF0}
+@property --nv-paper{syntax:"<color>";inherits:true;initial-value:#FBFDFF}
+.ch-grafik .gr{--nv-tint:#D5E3F8;--nv-ink:#1B35A3;--nv-mid:#8CAEF0;--nv-paper:#FBFDFF;transition:--nv-tint .6s,--nv-ink .6s,--nv-mid .6s,--nv-paper .6s}
+.ch-grafik .gr:has([value=seladon]:checked){--nv-tint:#C9E3CF;--nv-ink:#0F3F40;--nv-mid:#7DB59A;--nv-paper:#FAFEFB}
+.ch-grafik .gr:has([value=limon]:checked){--nv-tint:#FFE676;--nv-ink:#3A2352;--nv-mid:#F4B63C;--nv-paper:#FFFDF0}
+.ch-grafik{overflow:clip}
+.ch-grafik figure{margin:0}
+.ch-grafik .nv-defs{position:absolute}
+.ch-grafik .ch-in{padding-bottom:clamp(4.5rem,8vw,8rem)}
+
+/* head: title and lead share a line on wide screens */
+@media (min-width:64rem){
+  .ch-grafik .ch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;padding-right:max(0rem,5rem - var(--edge))}
+  .ch-grafik .ch-lead{max-width:25ch;margin:0 0 .4rem}
+}
+
+/* table top */
+.ch-grafik .table{position:relative;margin:clamp(1.5rem,3vw,2.5rem) calc(var(--edge)*-1) 0}
+.ch-grafik .scene{container-type:inline-size;position:relative;perspective:150vw;perspective-origin:50% 0}
+.ch-grafik .plane{position:relative;height:59cqw;transform-style:preserve-3d;transform:rotateX(24deg) rotateZ(-7deg);transform-origin:50% 40%}
+.ch-grafik .lean{position:absolute;inset:0;transform-style:preserve-3d}
+.ch-grafik .pc{position:absolute;display:block;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw);aspect-ratio:var(--ar);rotate:calc(var(--r)*1deg);container-type:inline-size;text-align:left;border-radius:.15cqw;
+  box-shadow:.12cqw .14cqw 0 #3f041326,.5cqw .7cqw 1cqw -.2cqw #3f041352,1.5cqw 2.1cqw 3.4cqw -.6cqw #3f04138c}
+.ch-grafik .pc-ambalaj{--x:-7;--y:-4;--w:42;--r:5;aspect-ratio:3/2;background:var(--nv-mid);overflow:hidden}
+.ch-grafik .pc-ambalaj svg{width:100%;height:100%;fill:var(--nv-paper)}
+.ch-grafik .pc-antet{--x:27;--y:-1;--w:22;--r:-4}
+.ch-grafik .pc-sayfa{--x:4;--y:25;--w:38;--r:4}
+.ch-grafik .pc-afis{--x:49.5;--y:-1.5;--w:27.5;--r:3}
+.ch-grafik .pc-katalog{--x:69.5;--y:20;--w:21.5;--r:-5}
+.ch-grafik .pc-kampanya{--x:78;--y:0;--w:16.5;--r:9}
+.ch-grafik .pc-kart{--x:43;--y:44;--w:16.5;--r:-9}
+.ch-grafik .pc-kart.is-back{--x:56.5;--y:39.5;--w:16.5;--r:8}
+.ch-grafik .scene .pc-katalog{box-shadow:.08cqw .1cqw 0 var(--nv-tint),.17cqw .2cqw 0 #0003,.26cqw .3cqw 0 var(--nv-paper),.35cqw .4cqw 0 #0003,.44cqw .5cqw 0 var(--nv-paper),1.2cqw 1.6cqw 1.8cqw -.2cqw #3f041361,2.2cqw 3cqw 4.6cqw -.6cqw #3f041394}
+.ch-grafik button.pc:focus-visible{outline:3px solid var(--kar);outline-offset:4px;z-index:3}
+@media (prefers-reduced-motion:no-preference){
+  .ch-grafik button.pc{transition:translate .45s var(--ease)}
+  @media (hover:hover){.ch-grafik button.pc:hover{translate:-.35cqw -.9cqw}}
+  @supports (animation-timeline:view()){
+    .ch-grafik .plane{animation:gr-settle linear both;animation-timeline:view();animation-range:entry 20% cover 62%}
+    @keyframes gr-settle{from{transform:rotateX(46deg) rotateZ(-13deg)}to{transform:rotateX(20deg) rotateZ(-6deg)}}
+  }
+}
+
+/* the identity */
+.ch-grafik .nv-face{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--nv-paper);color:var(--nv-ink);font:400 4cqw/1.4 var(--font);letter-spacing:0}
+.ch-grafik .nv-face :is(b,i,u){font-weight:inherit;font-style:normal}
+.ch-grafik .nv-face>*,.ch-grafik .nv-face span{display:block}
+.ch-grafik .nv-m .a{fill:var(--nv-ink)}.ch-grafik .nv-m .b{fill:var(--nv-paper)}
+.ch-grafik :is(.nv-w,.nv-b){fill:currentColor}
+.ch-grafik .nv-face .nv-l{display:flex;align-items:baseline;gap:.42em;width:max-content;font:400 1em/1 var(--font);letter-spacing:-.01em}
+.ch-grafik .nv-l svg{height:.72em;margin-bottom:-.02em;width:auto;max-width:none;flex:none}
+.ch-grafik .nv-pots{--p1:var(--nv-paper);--p2:var(--nv-ink);--p3:var(--nv-mid)}
+
+.ch-grafik .f-afis{background:var(--nv-tint)}
+.ch-grafik .f-afis .nv-b{position:absolute;left:31cqw;top:41.5cqw;width:86cqw;max-width:none;height:auto}
+.ch-grafik .f-afis b{position:absolute;left:6cqw;top:5.5cqw;font-size:20.5cqw;line-height:.92;letter-spacing:-.05em;font-weight:500}
+.ch-grafik .f-afis .row{position:absolute;left:6cqw;bottom:6cqw;font-size:3.7cqw;line-height:1.3;font-weight:600}
+.ch-grafik .f-afis .nv-l{position:absolute;right:6cqw;bottom:6.3cqw;font-size:5.4cqw}
+.ch-grafik .f-kat{background:var(--nv-ink);color:var(--nv-paper)}
+.ch-grafik .f-kat .nv-l{position:absolute;left:8cqw;top:8.5cqw;font-size:12.5cqw}
+.ch-grafik .f-kat b{position:absolute;left:8cqw;top:25cqw;font-size:6cqw;line-height:1.1}
+.ch-grafik .f-kat .nv-pots{position:absolute;inset:auto 0 0;width:100%;height:84cqw}
+.ch-grafik .f-kat .nv-pots{--p2:var(--nv-mid);--p3:var(--nv-tint)}
+.ch-grafik .nv-face.f-say{display:grid;grid-template-columns:1fr 1fr;background:var(--nv-paper)}
+.ch-grafik .f-say::after{content:"";position:absolute;inset:0 44%;background:linear-gradient(90deg,#0a0a2000,#0a0a2014 38%,#0a0a2038 50%,#ffffff66 51%,#0a0a2000)}
+.ch-grafik .f-say .lp{position:relative;background:var(--nv-tint)}
+.ch-grafik .f-say .nv-pots{position:absolute;inset:0;width:100%;height:100%}
+.ch-grafik .nv-face .rp{display:flex;flex-direction:column;padding:5cqw 4.5cqw 3cqw 5.5cqw;font-size:1.72cqw;line-height:1.5}
+.ch-grafik .rp b{font-size:6.4cqw;line-height:.95;letter-spacing:-.04em;font-weight:500}
+.ch-grafik .rp .tx{margin-top:2.6cqw}
+.ch-grafik .rp .tb{margin-top:auto}
+.ch-grafik .nv-face :is(.tb>span,.pg){display:flex;justify-content:space-between;align-items:center}
+.ch-grafik .rp .tb>span{border-top:.12cqw solid color-mix(in srgb,currentColor 35%,transparent);padding:.75cqw 0}
+.ch-grafik .rp .gl{width:7cqw;height:2.3cqw;border-radius:2cqw;background:linear-gradient(90deg,var(--nv-ink) 34%,var(--nv-mid) 34% 67%,var(--nv-tint) 67%)}
+.ch-grafik .rp .pg{margin-top:3cqw;font-size:1.4cqw}
+.ch-grafik .nv-face.f-ant{padding:7.5cqw 8cqw;font-size:2.15cqw;line-height:1.55}
+.ch-grafik .nv-face .lt-top{display:flex;justify-content:space-between;align-items:center}
+.ch-grafik .f-ant .nv-l{font-size:6.5cqw}
+.ch-grafik .f-ant .nv-m{width:12.5cqw}
+.ch-grafik .f-ant .date{margin-top:14cqw}
+.ch-grafik .f-ant .body{margin-top:5cqw;max-width:66cqw}
+.ch-grafik .f-ant .body>span+span{margin-top:2.4cqw}
+.ch-grafik .f-ant .body .sign{margin-top:5.5cqw;font-weight:650}
+.ch-grafik .nv-face .foot{position:absolute;inset:auto 8cqw 7cqw;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:1.9cqw;line-height:1.45}
+.ch-grafik .nv-face.f-on{display:grid;place-items:center;background:var(--nv-ink);color:var(--nv-paper)}
+.ch-grafik .f-on .nv-l{font-size:15cqw}
+.ch-grafik .f-ark .nv-m{position:absolute;right:6.5cqw;top:6.5cqw;width:21cqw}
+.ch-grafik .f-ark .who{position:absolute;left:7cqw;top:7cqw;font-size:4cqw;line-height:1.3}
+.ch-grafik .f-ark .who b{font-size:7.8cqw;line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.ch-grafik .f-ark .adr{position:absolute;left:7cqw;bottom:6.5cqw;font-size:3.7cqw;line-height:1.45}
+.ch-grafik .f-kam{background:var(--nv-mid);color:var(--nv-ink)}
+.ch-grafik .f-kam b{position:absolute;left:6.5cqw;top:6cqw;font-size:16.5cqw;line-height:.92;letter-spacing:-.05em;font-weight:600}
+.ch-grafik .f-kam .nv-pots{position:absolute;inset:auto 0 15cqw;width:100%;height:50cqw}
+.ch-grafik .f-kam .nv-pots{--p3:var(--nv-tint)}
+.ch-grafik .f-kam .off{position:absolute;left:6.5cqw;bottom:6cqw;font-size:4.4cqw;line-height:1.2;font-weight:600}
+
+/* glaze control */
+.ch-grafik .ctl{position:relative;padding:0 var(--edge);margin-top:clamp(1.5rem,2vw,2rem)}
+.ch-grafik fieldset{border:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:.75rem clamp(.9rem,2vw,1.75rem);align-items:center}
+.ch-grafik legend{padding:0;font:600 var(--t-item)/1.2 var(--display);letter-spacing:-.01em;margin-bottom:.9rem}
+.ch-grafik .sw{position:relative;display:flex;align-items:center;gap:.6rem;min-height:3rem;cursor:pointer;font-weight:500}
+.ch-grafik .sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.ch-grafik .sw svg{width:clamp(2.4rem,2rem + 1.6vw,3rem);border-radius:50%;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s}
+.ch-grafik .sw .a{fill:var(--a)}.ch-grafik .sw .b{fill:var(--b)}
+.ch-grafik .sw-kobalt{--a:#D5E3F8;--b:#1B35A3}.ch-grafik .sw-seladon{--a:#C9E3CF;--b:#0F3F40}.ch-grafik .sw-limon{--a:#FFE676;--b:#3A2352}
+.ch-grafik .sw :checked~svg{outline-color:var(--kar)}
+.ch-grafik .sw :checked~span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.ch-grafik .sw :focus-visible~span{outline:2px solid var(--kar);outline-offset:4px;border-radius:.2rem}
+.ch-grafik .ctl .concept{margin-top:1.1rem}
+
+/* list: one wide index line per service */
+.ch-grafik .items{margin-top:clamp(3rem,6vw,5.5rem)}
+@media (min-width:64rem){
+  .ch-grafik .items{padding-right:max(0rem,5rem - var(--edge))}
+  .ch-grafik .item{padding:1.35rem 0;column-gap:3rem}
+  .ch-grafik .item-t{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3rem;align-items:baseline}
+  .ch-grafik .item h3{font-size:var(--t-title);font-weight:700;letter-spacing:-.025em;line-height:1.02}
+  .ch-grafik .item p{margin:0;font-size:var(--t-body)}
+  .ch-grafik .ctl{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;padding-right:max(var(--edge),5rem)}
+  .ch-grafik .ctl .concept{max-width:34ch;text-align:right}
+}
+
+/* phones: fewer pieces in full, the rest run off the table */
+@media (max-width:45.99rem){
+  .ch-grafik .scene{perspective:260vw}
+  .ch-grafik .plane{height:187cqw}
+  .ch-grafik .pc-ambalaj{--x:38;--y:-4;--w:92;--r:6}
+  .ch-grafik .pc-antet{--x:-13;--y:12;--w:52;--r:-7}
+  .ch-grafik .pc-afis{--x:39;--y:6;--w:57;--r:4}
+  .ch-grafik .pc-sayfa{--x:-22;--y:78;--w:80;--r:5}
+  .ch-grafik .pc-katalog{--x:54;--y:74;--w:45;--r:-4}
+  .ch-grafik .pc-kampanya{--x:56;--y:122;--w:39;--r:7}
+  .ch-grafik .pc-kart{--x:3;--y:124;--w:42;--r:-6}
+  .ch-grafik .pc-kart.is-back{--x:19;--y:141;--w:42;--r:5}
+}
+
+/* picked up */
+.ch-grafik .look{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--kiraz);color:var(--kar)}
+.ch-grafik .look:modal{overscroll-behavior:contain}
+.ch-grafik .look::backdrop{overflow:hidden;overscroll-behavior:contain;background:var(--kiraz)}
+.ch-grafik .look-in{min-height:100%;display:flex;flex-direction:column;gap:1.25rem;padding:max(1rem,env(safe-area-inset-top)) var(--edge) max(1.25rem,env(safe-area-inset-bottom))}
+.ch-grafik .look-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ch-grafik .look-bar h1{font-size:var(--t-title)}
+.ch-grafik .look-s{flex:1;display:flex;flex-wrap:wrap;gap:clamp(1.25rem,3vw,3rem);justify-content:center;align-content:center;align-items:center;--h:calc(100svh - 13rem)}
+.ch-grafik .look-s .pc{position:relative;left:auto;top:auto;rotate:none;width:min(100%,46rem,var(--h)*(var(--ar)));box-shadow:.4rem .6rem 1rem -.2rem #3f041361,1.4rem 2rem 3.4rem -.6rem #3f04138c}
+.ch-grafik .look-s.n2 .pc{width:min(100%,32rem,(var(--h) - 1.25rem)*.5*(var(--ar)))}
+@media (min-width:64rem){.ch-grafik .look-s.n2 .pc{width:min(46%,38rem)}.ch-grafik .look-s .pc-sayfa{width:min(100%,70rem,var(--h)*(var(--ar)))}}
+.ch-grafik .look-nav{display:flex;justify-content:center;gap:.75rem}
+/* a phone on its side: the piece on the left, its name and the buttons beside it */
+@media (max-width:63.99rem) and (max-height:30rem) and (orientation:landscape){
+  .ch-grafik .look-in{display:grid;grid-template:auto 1fr/minmax(0,1fr) auto;gap:.75rem 1.5rem;height:100%;padding-block:1rem}
+  .ch-grafik .look-s{grid-area:1/1/3/2;--h:calc(100svh - 2rem)}
+  .ch-grafik .look-s.n2 .pc{width:min(48%,var(--h)*(var(--ar)))}
+  .ch-grafik .look-s.n2{gap:4%}
+  .ch-grafik .look-bar{grid-area:1/2;flex-direction:column-reverse;align-items:flex-end}
+  .ch-grafik .look-bar h1{font-size:1.4rem;max-width:9rem;text-align:right}
+  .ch-grafik .look-nav{grid-area:2/2;align-self:end;flex-direction:column;gap:.5rem}
+}
+/* small screens: running text in the picked-up pieces is set larger so it can be read */
+@media (max-width:45.99rem){
+  .ch-grafik .look-s .f-ant{font-size:3.2cqw;line-height:1.5}
+  .ch-grafik .look-s .f-ant .date{margin-top:9cqw}
+  .ch-grafik .look-s .f-ant .body{max-width:none}
+  .ch-grafik .look-s .foot{font-size:2.8cqw}
+  .ch-grafik .look-s .rp{padding:4cqw 4cqw 2.5cqw;font-size:2.75cqw;line-height:1.35}
+  .ch-grafik .look-s .rp .tx{margin-top:2cqw}
+  .ch-grafik .look-s .rp .pg{margin-top:1.5cqw;font-size:2.4cqw}
+}

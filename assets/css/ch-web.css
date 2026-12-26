@@ -1,0 +1,110 @@
+/* Web tasarım: one wide window, measured by the studio's cherry line. The list is a wide index below. */
+.ch-web .ch-title{white-space:nowrap}
+.ch-web .we-demo{margin:clamp(2rem,4vw,3.5rem) 0 clamp(3rem,6vw,5.5rem)}
+.ch-web .we-room{position:relative;height:var(--h,42rem);--h:min(44rem,82svh);min-height:33rem}
+.ch-web .we-win{position:relative;display:flex;flex-direction:column;width:var(--w,100%);height:100%;overflow:hidden;border-radius:var(--round);background:#fff;box-shadow:.6rem 1.4rem 2.6rem #7a0a2230}
+.ch-web .we-chrome{flex:none;display:grid;place-items:center;height:2.75rem;max-width:none;background:#fff;color:#1c1b1f;font-size:var(--t-small);font-weight:500}
+.ch-web .we-chrome span{display:flex;align-items:center;justify-content:center;gap:.45rem;width:min(24rem,64%);height:1.8rem;border-radius:9rem;background:#f1eff2}
+.ch-web .we-chrome svg{width:.7rem}
+.ch-web .we-view{background:#1c1b1f;flex:1;min-height:0;overflow:hidden;contain:strict;container-type:inline-size}
+.ch-web .we-win.is-live .we-view{overflow-y:auto;scrollbar-width:thin}
+.ch-web .we-side{display:none}
+
+/* The line runs under the window and ends in a bead exactly below its right edge. */
+.ch-web .we-rule{--bead:3rem;position:relative;height:var(--bead);margin-top:1.6rem;display:none}
+.ch-web .we-ink{position:absolute;left:0;top:calc(50% - .5rem);width:var(--w,100%);height:1rem;border-radius:1rem;background:var(--kiraz)}
+.ch-web .we-bead{position:absolute;top:0;left:var(--w,100%);width:var(--bead);height:var(--bead);translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 33% 26%,#ff9aa8 0 5%,#ee2c46 17%,#C4001F 48%,#8f0015 100%);box-shadow:.3rem .5rem .9rem #7a0a2266;transition:scale .25s var(--ease)}
+.ch-web .we-range{position:absolute;inset:0 auto 0 calc(360px - var(--bead)/2);width:calc(100% - 360px + var(--bead));height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.ch-web .we-range::-webkit-slider-thumb{-webkit-appearance:none;width:3rem;height:3rem}
+.ch-web .we-range::-moz-range-thumb{width:3rem;height:3rem;border:0}
+.ch-web .we-rule:has(:focus-visible) .we-bead{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.ch-web .we-rule:hover .we-bead{scale:1.1}}
+/* Its place is kept from the start, so nothing below moves when the script comes in. */
+@media (scripting:enabled){.ch-web .we-ctl[hidden]{display:block;visibility:hidden}}
+@media (scripting:enabled) and (min-width:59rem){.ch-web .we-ctl[hidden]{height:6.5rem}}
+.ch-web .we-sizes{display:flex;gap:.5rem;margin-top:1.2rem}
+.ch-web .we-sizes button{flex:1;min-height:2.9rem;border-radius:9rem;font:600 1.0625rem/1 var(--display);transition:background-color .2s,color .2s}
+.ch-web .we-sizes [aria-pressed=true]{background:var(--fill);color:var(--on-fill)}
+.ch-web .concept{margin-top:1.1rem}
+
+.ch-web .is-wide .we-rule{display:block}
+.ch-web .is-wide .we-side{display:block;position:absolute;top:0;bottom:0;left:var(--w,100%);width:1.5rem;translate:-50% 0;cursor:ew-resize;touch-action:none}
+.ch-web .is-wide .we-sizes{position:relative;height:2.75rem;margin-top:.35rem}
+.ch-web .is-wide .we-sizes button{position:absolute;top:0;padding:0 1.1rem;translate:-50% 0;min-height:2.75rem}
+.ch-web .is-wide .we-sizes [data-size=phone]{left:390px}
+.ch-web .is-wide .we-sizes [data-size=tablet]{left:var(--tab,768px)}
+.ch-web .is-wide .we-sizes [data-size=desk]{left:auto;right:0;translate:none}
+
+.ch-web .item{padding-block:1.2rem}
+@media (min-width:62rem){
+  .ch-web .ch-in{padding-right:max(var(--edge),5.25rem)}
+  .ch-web .ch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:3rem}
+  .ch-web .ch-title{font-size:clamp(6rem,11vw,12rem);line-height:.86}
+  .ch-web .ch-lead{margin:0 0 .4rem;max-width:22ch}
+  .ch-web .item{padding-block:1.5rem}
+  .ch-web .item-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:baseline}
+  .ch-web .item h3{font-size:clamp(1.6rem,1.1rem + 1.2vw,2.2rem);letter-spacing:-.02em}
+  .ch-web .item p{margin:0}
+}
+
+/* Maison Lina. Butter yellow, ink and candle light; everything below answers to the window, not the screen. */
+.ch-web .ml{--y:#FFE27A;--k:#1c1b1f;--w2:#FFFDF4;--p:clamp(1.25rem,4cqi,3.5rem);position:relative;width:var(--v,100%);zoom:var(--z,1);min-height:var(--mh,100%);display:flex;flex-direction:column;container-type:inline-size;background:var(--w2);color:var(--k);font-size:1rem;line-height:1.5}
+.ch-web .ml-logo{font:500 1.75rem/1 var(--display);letter-spacing:-.05em}
+.ch-web .ml-btn{display:inline-grid;place-items:center;min-height:3rem;padding:.4rem 1.4rem;border-radius:.5rem;background:var(--k);color:#fff;font-weight:600;transition:background-color .2s}
+.ch-web .ml-nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem var(--p);background:var(--y)}
+.ch-web .ml-links,.ch-web .ml-top{display:none}
+.ch-web .ml-links button{min-height:3rem;padding:0 .9rem;font-weight:500}
+.ch-web .ml-hero{flex:1 0 auto;background:var(--y)}
+.ch-web .ml-salon{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:50% 44%}
+.ch-web .ml-say{padding:.6rem var(--p) 1.6rem}
+.ch-web .ml h3{font-size:clamp(2.9rem,14cqi,4rem);font-weight:600;line-height:.9;letter-spacing:-.045em;max-width:7.5em}
+.ch-web .ml-say p{margin:1rem 0 1.3rem;max-width:34ch;font-size:1.0625rem}
+.ch-web .ml h4{font:600 2.4rem/1 var(--display);letter-spacing:-.035em}
+.ch-web .ml-menu{flex:1 0 auto;padding:2.5rem var(--p)}
+.ch-web .ml-plate{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 84%;margin-bottom:1.75rem}
+.ch-web .ml-menu li{display:grid;grid-template-columns:1fr auto;gap:0 1rem;padding:1rem 0;border-bottom:1px solid #1c1b1f26}
+.ch-web .ml-dish{font-weight:600;font-size:1.125rem}
+.ch-web .ml-with{grid-row:2;color:#55525a}
+.ch-web .ml-price{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.ch-web .ml-book{padding:2.5rem var(--p);background:var(--k);color:#fff}
+.ch-web .ml-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;align-items:end}
+.ch-web .ml-form label{display:grid;gap:.35rem;font-size:var(--t-small)}
+.ch-web .ml-form label:nth-child(3){grid-column:1/-1}
+.ch-web .ml-form select{min-height:3rem;width:100%;padding:0 .8rem;border:1px solid #ffffff80;border-radius:.5rem;background:var(--k);color:#fff;font-size:1rem}
+.ch-web .ml-form .ml-btn{grid-column:1/-1;background:var(--y);color:var(--k)}
+.ch-web .ml-ok{min-height:1.5rem;margin-top:1rem;color:var(--y)}
+.ch-web .ml-foot{display:flex;justify-content:space-between;align-items:baseline;padding:1.5rem var(--p);background:var(--k);color:#fff;border-top:1px solid #ffffff30}
+.ch-web .ml-tabs{display:none;flex:none;background:#fff;color:#1c1b1f;border-top:1px solid #1c1b1f1f;padding:.4rem .6rem .5rem}
+.ch-web .ml-tabs button{flex:1;min-height:2.9rem;font-size:var(--t-small);font-weight:600;border-radius:.5rem}
+.ch-web .ml-tabs button:last-child{background:#1c1b1f;color:#fff;flex:1.4}
+.ch-web .is-phone .ml-tabs{display:flex}
+
+@container (min-width:600px){
+  .ch-web .ml-top{display:inline-grid}
+  .ch-web .ml-links{display:flex}
+  .ch-web .ml-say{display:grid;grid-template-columns:1.35fr 1fr;gap:0 2rem;align-items:end;padding-block:1.5rem 2.2rem}
+  .ch-web .ml h3{grid-row:1/3;font-size:clamp(4rem,10.4cqi,6rem)}
+  .ch-web .ml-say p{margin:0 0 1rem}
+  .ch-web .ml-say .ml-btn{justify-self:start}
+  .ch-web .ml-salon{aspect-ratio:16/8.6;object-position:50% 52%}
+  .ch-web .ml-menu{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--p);padding-block:3.5rem}
+  .ch-web .ml-plate{aspect-ratio:auto;height:0;min-height:100%;margin:0;object-position:50% 100%}
+  .ch-web .ml h4{font-size:3rem}
+  .ch-web .ml-menu>div{display:flex;flex-direction:column}
+  .ch-web .ml-menu ul{flex:1;display:grid;margin-top:1rem}
+  .ch-web .ml-menu li{align-content:center}
+  .ch-web .ml-form{grid-template-columns:repeat(3,1fr) auto}
+  .ch-web .ml-form label:nth-child(3),.ch-web .ml-form .ml-btn{grid-column:auto}
+  .ch-web .ml-book{padding-block:3.5rem 2.5rem}
+}
+@container (min-width:840px){
+  .ch-web .ml-hero{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(28rem,45.5cqi,38rem)}
+  .ch-web .is-wide .ml-hero{flex:none;min-height:calc(var(--mh) - 5.18rem)}
+  .ch-web .ml-say{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding-block:2rem 3rem}
+  .ch-web .ml h3{font-size:clamp(5rem,8.2cqi,7.6rem);margin-bottom:auto}
+  .ch-web .ml-say p{margin:2rem 0 1.4rem}
+  .ch-web .ml-salon{height:0;min-height:100%;aspect-ratio:auto;object-position:50% 64%}
+  .ch-web .ml-book{display:grid;grid-template-columns:1fr 1.4fr;gap:0 var(--p);align-items:end}
+  .ch-web .ml-form{margin:0}
+  .ch-web .ml-ok{grid-column:2}
+}

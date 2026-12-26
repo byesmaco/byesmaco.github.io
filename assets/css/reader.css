@@ -1,0 +1,98 @@
+/* Page-by-page reader. Without script the pages simply stack and scroll. */
+body{min-height:100dvh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:max(.8rem,env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) .4rem max(var(--edge),env(safe-area-inset-left))}
+.mark{display:flex;align-items:center;min-height:2.75rem;color:var(--mark)}
+.mark svg{width:8.4rem}
+.tools{display:flex;align-items:center;gap:.25rem}
+.tool,.turn{display:grid;place-items:center;border-radius:50%;transition:background-color .2s,color .2s,border-color .2s}
+.tool{width:2.75rem;height:2.75rem}
+.tool svg{width:1.35rem;height:1.35rem}
+.tool[hidden],.i-out,.is-full .i-in{display:none}
+.is-full .i-out{display:block}
+[aria-disabled=true]{opacity:.35;cursor:default}
+.btn.pdf{min-height:2.75rem;gap:0;margin-left:.75rem;padding:.35rem 1.25rem;font-size:1rem;white-space:pre}
+.turn{width:3.25rem;height:3.25rem;border:1.5px solid var(--line);color:var(--ink)}
+.turn.next{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+@media (hover:hover){
+  .tool:not([aria-disabled=true]):hover{background:var(--fill);color:var(--on-fill)}
+  .turn:not([aria-disabled=true]):hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+}
+.page{position:relative;background:#5A1526 0 0/100% 100%}
+.page img{width:100%}
+
+html:not(.js) :is(.turn,.tool,.strip,.cap,.stack,.leaf){display:none}
+html:not(.js) .pages{display:grid;gap:1.25rem;max-width:52rem;margin:0 auto;padding:.5rem var(--edge) 3rem}
+
+.js,.js body{height:100dvh;overflow:hidden;overscroll-behavior:none}
+.js body{display:grid;grid-template-rows:auto minmax(0,1fr);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.js .reader{display:grid;min-width:0;min-height:0;padding-bottom:env(safe-area-inset-bottom);
+  grid-template:minmax(0,1fr) auto auto/minmax(0,1fr) auto auto;grid-template-areas:"stage stage stage" "cap prev next" "strip strip strip"}
+
+/* The stage is a turn, pan and pinch surface; nothing behind it scrolls. */
+.top,.cap,.turn,.strip{position:relative;z-index:1}
+.stage{grid-area:stage;position:relative;min-width:0;min-height:0;container-type:size;touch-action:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.stage.edge{cursor:pointer}
+.zoomed .stage{overflow:hidden;cursor:grab}.stage.panning,.zoomed .stage.panning{cursor:grabbing}
+.js .view{position:absolute;inset:0;transform-origin:0 0}
+@media (prefers-reduced-motion:no-preference){.js .view.ease{transition:transform .42s var(--ease)}}
+
+/* First paint, before script: the closed book in the middle. Script then sets whole pixels. */
+.js .book{--w:min(100cqw - 2rem,(100cqh - 1.25rem)/1.4145);--h:calc(var(--w)*1.4145);--gut:1;position:absolute;left:calc(50% - var(--w)/2);top:calc(50% - var(--h)/2);width:0;height:var(--h)}
+.js.deep .book{visibility:hidden}
+.js .page{display:none;position:absolute;top:0;width:var(--w);height:var(--h)}
+.js .page.on{display:block}
+.js .page img{height:100%}
+.page.is-r{left:0;--dir:90deg}.page.is-l{right:0;--dir:270deg}
+/* where the sheet dips into the binding; the moving leaf is shaded with the same curve */
+.js .page::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--gut);background:linear-gradient(var(--dir),var(--dip,transparent,transparent))}
+.stack{outline:.5px solid rgb(255 226 232/.28);position:absolute;top:0;width:var(--w);height:var(--h)}
+.stack-r{left:0;box-shadow:10px 14px 22px rgb(18 0 5/.42),26px 38px 70px rgb(18 0 5/.5)}.stack-l{right:0;visibility:hidden}
+.leaf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden;z-index:5}
+
+.cap{grid-area:cap;min-width:0;padding:.35rem 0 0 var(--edge)}
+.cap-name{font:700 1.5rem/1.05 var(--display);letter-spacing:-.025em}
+.cap-line{display:flex;flex-wrap:wrap;column-gap:.8rem;font-size:var(--t-small);color:var(--soft)}
+.count{font-variant-numeric:tabular-nums;padding-block:.2rem;white-space:nowrap}
+.cap-go{position:relative;padding-block:.2rem;text-decoration-thickness:1.5px;text-underline-offset:.28em}
+.cap-go::after{content:"";position:absolute;inset:-.45rem -.4rem}
+@media (hover:hover){.cap-go:hover{color:var(--ink)}}
+.prev{grid-area:prev;margin-right:.5rem}.next{grid-area:next;margin-right:var(--edge)}
+.turn{align-self:center}
+
+.strip{grid-area:strip;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
+.strip::-webkit-scrollbar{display:none}
+.strip ol{display:flex;width:max-content;margin:0 auto;padding:.9rem var(--edge) 1.15rem}
+.strip li:nth-child(even){margin-left:.6rem}
+.strip a{display:block;padding:.15rem 0;outline-offset:-2px}
+.strip img{width:2.35rem;height:auto;aspect-ratio:240/339;background:#5A1526;opacity:.55;transition:opacity .25s}
+.strip .on img{opacity:1}
+@media (hover:hover){.strip a:hover img{opacity:1}}
+/* the brand's round line keeps the place, and stretches while a leaf is in the air */
+.bar{position:absolute;left:0;bottom:.6rem;width:2.35rem;height:.34rem;border-radius:99rem;background:var(--mark)}
+
+@media (max-width:29.99rem){
+  .mark svg{width:7.2rem}
+  .pdf span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .btn.pdf{margin-left:.35rem;padding-inline:1.05rem}
+  /* one zoom button at a time */
+  html:not(.zoomed) [data-zoom="-1"],.zoomed [data-zoom="1"]{display:none}
+}
+/* the line under the name stays on one line, so the page keeps its size from leaf to leaf */
+@media (max-width:21.5rem){.cap-line{column-gap:.5rem}.turn{width:2.75rem;height:2.75rem}.prev{margin-right:.35rem}}
+@media (min-width:84rem){
+  .top{padding-top:1.1rem}
+  .js .reader{grid-template:minmax(0,1fr) auto/minmax(13rem,1fr) auto auto auto minmax(13rem,1fr);grid-template-areas:"stage stage stage stage stage" "cap prev strip next ."}
+  .cap{align-self:center;padding-top:0}
+  .cap-name{font-size:1.75rem}
+  .prev,.next{margin:0}
+  .strip ol{padding-inline:.75rem}.strip img{width:2.2rem}
+}
+/* short windows and phones on their side: the pages get the height */
+@media (max-height:30rem){
+  .top{padding-top:max(.3rem,env(safe-area-inset-top));padding-bottom:0}
+  .js .strip{display:none}
+  .js .reader{grid-template:minmax(0,1fr) auto/minmax(9rem,auto) minmax(0,1fr) auto auto;grid-template-areas:"cap stage . ." "cap stage prev next";padding-bottom:max(.6rem,env(safe-area-inset-bottom))}
+  .cap{align-self:end;padding:0 .9rem 0 max(var(--edge),env(safe-area-inset-left))}.cap-name{font-size:1.3rem}
+  .cap-line{flex-direction:column}
+  .turn{width:2.75rem;height:2.75rem}.next{margin-right:max(var(--edge),env(safe-area-inset-right))}
+}

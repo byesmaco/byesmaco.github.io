@@ -1,0 +1,90 @@
+/* Dijital reklam: a dark stage with one bright ad on it. */
+.ch-reklam{overflow:clip}
+.ch-reklam .ch-title{max-width:11ch}
+.ch-reklam .ra-demo{margin:2.4rem 0 3rem}
+.ch-reklam .ra-stage{position:relative;height:min(35rem,150vw);container-type:size}
+.ch-reklam .ra-ad,.ch-reklam .ra-ghost{position:absolute;inset:0;margin:auto;width:min(100cqw,100cqh*var(--r));aspect-ratio:var(--r);height:auto}
+.ch-reklam .ra-ghost{border:1px solid #FFC2D14d;border-radius:1rem}
+.ch-reklam .ra-ad{--r:9/16;container-type:size;color:#17263F}
+.ch-reklam .ra-demo:has([value=akis]:checked) .ra-ad{--r:4/5}
+.ch-reklam .ra-demo:has([value=kare]:checked) .ra-ad{--r:1/1}
+.ch-reklam .ra-demo:has([value=yatay]:checked) .ra-ad{--r:16/9}
+
+/* Clip paths instead of overflow, so the morph can start from a shape larger than the new one. */
+.ch-reklam .ra-lay{position:absolute;inset:0;clip-path:inset(0 round 1rem)}
+.ch-reklam .ra-lay::before{content:"";position:absolute;inset:-100cqh -100cqw;background:#D3E1F1}
+.ch-reklam .ra-photo{--pw:100cqw;--ph:52cqh;--fx:.55;--fy:.56;position:absolute;top:0;right:0;width:var(--pw);height:var(--ph);clip-path:inset(0)}
+.ch-reklam .ra-photo img{--iw:max(var(--pw),var(--ph)*.5715);position:absolute;max-width:none;width:var(--iw);height:auto;left:calc((var(--pw) - var(--iw))*var(--fx));top:calc((var(--ph) - var(--iw)/.5715)*var(--fy));transform-origin:0 0}
+.ch-reklam .ra-copy{position:absolute;inset:52cqh 0 0;padding:6cqw 7cqw 7cqw;display:grid;grid-template-columns:1fr auto;align-content:space-between;align-items:end;gap:0 3cqw}
+.ch-reklam .ra-copy [data-m]{transform-origin:0 0}
+.ch-reklam .ra-logo{grid-row:3;font:500 5cqw/1 var(--display);letter-spacing:-.035em;white-space:nowrap}
+.ch-reklam .ra-head{grid-column:1/-1;font:650 16.6cqw/.9 var(--display);letter-spacing:-.045em;padding-bottom:.2em}
+.ch-reklam .ra-head span{display:inline-block}
+.ch-reklam .ra-sub{grid-column:1/-1;font-size:5.4cqw;line-height:1.2;font-weight:500}
+.ch-reklam .ra-cta{grid-row:3;padding:.62em 1em .68em;border-radius:.45em;background:#17263F;color:#fff;font:600 5.2cqw/1 var(--display);white-space:nowrap}
+
+@container (min-aspect-ratio:7/10){
+  .ch-reklam .ra-photo{--ph:52cqh;--fy:.48}
+  .ch-reklam .ra-copy{inset:52cqh 0 0;padding:5cqw 6cqw 5.5cqw}
+  .ch-reklam .ra-head{font-size:15cqw}
+  .ch-reklam .ra-sub{font-size:4.2cqw}
+  .ch-reklam .ra-logo{font-size:4.4cqw}
+  .ch-reklam .ra-cta{font-size:4.2cqw}
+}
+@container (min-aspect-ratio:9/10){
+  .ch-reklam .ra-photo{--pw:44cqw;--ph:100cqh;--fx:.96;--fy:.6}
+  .ch-reklam .ra-copy{inset:0 44cqw 0 0;padding:5.5cqw;grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;align-content:stretch}
+  .ch-reklam .ra-logo{grid-row:1;font-size:4.6cqw}
+  .ch-reklam .ra-head{grid-row:2;align-self:center;font-size:13cqw;padding:0}
+  .ch-reklam .ra-sub{grid-row:3;font-size:3.8cqw;margin-bottom:3.4cqw}
+  .ch-reklam .ra-cta{grid-row:4;justify-self:start;font-size:3.9cqw}
+}
+@container (min-aspect-ratio:3/2){
+  .ch-reklam .ra-photo{--pw:47cqw;--fx:.5;--fy:.57}
+  .ch-reklam .ra-copy{inset:0 47cqw 0 0;padding:4cqw;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto}
+  .ch-reklam .ra-logo{font-size:3.1cqw}
+  .ch-reklam .ra-head{font-size:12cqw;align-self:center}
+  .ch-reklam .ra-sub{grid-area:3/1;font-size:2.9cqw;margin:0;align-self:center}
+  .ch-reklam .ra-cta{grid-area:3/2;font-size:2.8cqw}
+}
+
+.ch-reklam .ra-pick{border:0;padding:0;margin-top:1.6rem;min-width:0}
+.ch-reklam .ra-pick legend{padding:0;color:var(--soft)}
+.ch-reklam .ra-pick>div{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.9rem}
+.ch-reklam .ra-pick label{position:relative;display:grid;justify-items:center;align-content:start;gap:.15rem;padding:.7rem .2rem;border-radius:1rem;text-align:center;font-size:var(--t-small);line-height:1.2;cursor:pointer;transition:background-color .2s,color .2s}
+.ch-reklam .ra-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ch-reklam .ra-ic{display:grid;place-items:center;height:2.4rem;width:2.4rem;margin-bottom:.4rem}
+.ch-reklam .ra-ic i{display:block;border:2px solid currentColor;border-radius:.25rem;max-width:100%;height:100%}
+.ch-reklam .ra-pick label:nth-child(3) i{height:76%}
+.ch-reklam .ra-pick label:nth-child(4) i{height:auto;width:100%}
+.ch-reklam .ra-n{font-weight:600}
+.ch-reklam .ra-o{font-variant-numeric:tabular-nums}
+.ch-reklam .ra-pick label:has(:checked){background:var(--fill);color:var(--on-fill)}
+.ch-reklam .ra-pick label:has(:checked) i{background:currentColor}
+.ch-reklam .ra-pick label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.ch-reklam .concept{margin-top:1.2rem}
+
+@media (min-width:44rem){
+  .ch-reklam .ra-stage{height:40rem}
+  .ch-reklam .ra-items{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}
+  .ch-reklam .ra-items .item:nth-last-child(2){border-bottom:1px solid var(--line)}
+}
+@media (min-width:62rem){
+  .ch-reklam .ch-in{padding-right:max(var(--edge),4.5rem)}
+  .ch-reklam .ra-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,4vw,5rem)}
+  .ch-reklam .ch-head{grid-area:1/1}
+  .ch-reklam .ch-title{font-size:clamp(3.4rem,5.4vw,6.6rem)}
+  .ch-reklam .ra-demo{display:contents}
+  .ch-reklam .ra-stage{grid-area:1/2/4/3;height:clamp(36rem,49vw,46rem)}
+  .ch-reklam .ra-pick{grid-area:2/1;align-self:end;margin-top:2.5rem}
+  .ch-reklam .ra-pick>div{grid-template-columns:1fr;gap:0}
+  .ch-reklam .ra-pick label{grid-template-columns:2.6rem 1fr auto;justify-items:start;align-items:center;align-content:center;gap:.9rem;min-height:3.4rem;padding:.4rem 1rem;margin-inline:-1rem;text-align:left;font:600 1.25rem/1.1 var(--display)}
+  .ch-reklam .ra-ic{height:2rem;width:2.4rem;margin:0}
+  .ch-reklam .ra-o{font:500 1rem/1 var(--font)}
+  .ch-reklam .concept{grid-area:3/1}
+  .ch-reklam .ra-items{grid-template-columns:repeat(4,1fr);column-gap:clamp(1.5rem,2.6vw,3rem);margin-top:clamp(4rem,7vw,7rem)}
+  .ch-reklam .ra-items .item:nth-child(n){grid-template-columns:1fr;grid-template-rows:1fr auto;align-content:start;align-items:start;gap:1.4rem;padding:1.4rem 0 0;border-bottom:0}
+  .ch-reklam .item h3{font-size:1.55rem}
+  .ch-reklam .item p{margin-top:.7rem}
+  .ch-reklam .item .add{justify-self:start}
+}
